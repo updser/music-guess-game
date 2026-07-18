@@ -1,0 +1,161 @@
+[
+  {
+    "id": 1,
+    "title": "小星星",
+    "artist": "传统旋律",
+    "category": "无版权 / 公有领域",
+    "difficulty": "easy",
+    "audio": "audio/clips/twinkle-twinkle-little-star.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "一闪一闪亮晶晶",
+      "Twinkle Twinkle Little Star",
+      "Twinkle Little Star"
+    ],
+    "midi": "audio/midi/twinkle-twinkle-little-star.mid",
+    "midiStartTime": 0
+  },
+  {
+    "id": 2,
+    "title": "欢乐颂",
+    "artist": "贝多芬",
+    "category": "无版权 / 古典",
+    "difficulty": "easy",
+    "audio": "audio/clips/ode-to-joy.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "Ode to Joy",
+      "贝多芬欢乐颂"
+    ],
+    "midi": "audio/midi/ode-to-joy.mid",
+    "midiStartTime": 0
+  },
+  {
+    "id": 3,
+    "title": "两只老虎",
+    "artist": "法国传统旋律",
+    "category": "无版权 / 公有领域",
+    "difficulty": "easy",
+    "audio": "audio/clips/frere-jacques.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "Frere Jacques",
+      "Frère Jacques"
+    ],
+    "midi": "audio/midi/frere-jacques.mid",
+    "midiStartTime": 0
+  },
+  {
+    "id": 4,
+    "title": "伦敦桥",
+    "artist": "英国传统旋律",
+    "category": "无版权 / 公有领域",
+    "difficulty": "easy",
+    "audio": "audio/clips/london-bridge.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "London Bridge",
+      "London Bridge Is Falling Down"
+    ],
+    "midi": "audio/midi/london-bridge.mid",
+    "midiStartTime": 0
+  },
+  {
+    "id": 5,
+    "title": "铃儿响叮当",
+    "artist": "James Lord Pierpont",
+    "category": "无版权 / 公有领域",
+    "difficulty": "easy",
+    "audio": "audio/clips/jingle-bells.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "Jingle Bells",
+      "圣诞铃声"
+    ],
+    "midi": "audio/midi/jingle-bells.mid",
+    "midiStartTime": 0
+  },
+  {
+    "id": 6,
+    "title": "玛丽有只小羊羔",
+    "artist": "美国传统旋律",
+    "category": "无版权 / 公有领域",
+    "difficulty": "normal",
+    "audio": "audio/clips/mary-had-a-little-lamb.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "Mary Had a Little Lamb",
+      "玛丽的小羊"
+    ],
+    "midi": "audio/midi/mary-had-a-little-lamb.mid",
+    "midiStartTime": 0
+  },
+  {
+    "id": 7,
+    "title": "划小船",
+    "artist": "传统童谣",
+    "category": "无版权 / 公有领域",
+    "difficulty": "normal",
+    "audio": "audio/clips/row-row-row-your-boat.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "Row Row Row Your Boat",
+      "Row Your Boat"
+    ],
+    "midi": "audio/midi/row-row-row-your-boat.mid",
+    "midiStartTime": 0
+  },
+  {
+    "id": 8,
+    "title": "友谊地久天长",
+    "artist": "苏格兰传统旋律",
+    "category": "无版权 / 公有领域",
+    "difficulty": "normal",
+    "audio": "audio/clips/auld-lang-syne.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "Auld Lang Syne",
+      "友谊万岁"
+    ],
+    "midi": "audio/midi/auld-lang-syne.mid",
+    "midiStartTime": 0
+  },
+  {
+    "id": 9,
+    "title": "绿袖子",
+    "artist": "英国传统旋律",
+    "category": "无版权 / 公有领域",
+    "difficulty": "hard",
+    "audio": "audio/clips/greensleeves.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "Greensleeves"
+    ],
+    "midi": "audio/midi/greensleeves.mid",
+    "midiStartTime": 0
+  },
+  {
+    "id": 10,
+    "title": "洋基歌",
+    "artist": "美国传统旋律",
+    "category": "无版权 / 公有领域",
+    "difficulty": "hard",
+    "audio": "audio/clips/yankee-doodle.wav",
+    "startTime": 0,
+    "duration": 10,
+    "aliases": [
+      "Yankee Doodle"
+    ],
+    "midi": "audio/midi/yankee-doodle.mid",
+    "midiStartTime": 0
+  }
+]

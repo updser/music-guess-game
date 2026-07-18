@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10101f" />
+  <title>Music Guess</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="home-view" class="view view-active" aria-labelledby="home-title">
+      <div class="hero-card card">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="disc"></span>
+          <span class="note">♪</span>
+        </div>
+        <p class="eyebrow">10 Songs Challenge</p>
+        <h1 id="home-title">Music Guess</h1>
+        <p class="subtitle">听旋律，挑战你的音乐记忆</p>
+
+        <div class="stats-grid" aria-label="历史记录">
+          <div class="stat-pill">
+            <span class="stat-label">历史最高分</span>
+            <strong id="best-score">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">挑战次数</span>
+            <strong id="play-count">0</strong>
+          </div>
+        </div>
+
+        <button id="start-game-btn" class="primary-btn" type="button">开始挑战</button>
+        <p id="data-status" class="hint-text" role="status">正在加载歌曲库…</p>
+      </div>
+
+      <div class="card mini-player-card" aria-hidden="true">
+        <div class="wave-bars">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <strong>片段播放</strong>
+          <p>听 10 秒旋律，快速猜出歌名</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="game-view" class="view" aria-labelledby="game-title">
+      <div class="game-header">
+        <button id="quit-game-btn" class="ghost-btn" type="button" aria-label="退出本局">退出</button>
+        <div>
+          <p class="eyebrow">Music Guess</p>
+          <h2 id="game-title">正在挑战</h2>
+        </div>
+        <div class="score-badge"><span id="current-score">0</span> 分</div>
+      </div>
+
+      <div class="card question-card">
+        <div class="progress-row">
+          <span id="question-count">1/10</span>
+          <span id="difficulty-tag">easy</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <span id="progress-bar"></span>
+        </div>
+
+        <div class="song-stage">
+          <div class="album-art" aria-hidden="true">
+            <span>♫</span>
+          </div>
+          <p id="play-status" class="play-status">点击播放音乐片段</p>
+          <div class="player-actions">
+            <button id="play-btn" class="circle-btn" type="button">▶</button>
+            <button id="replay-btn" class="secondary-btn" type="button">重新播放</button>
+          </div>
+        </div>
+
+        <form id="answer-form" class="answer-form" autocomplete="off">
+          <label for="answer-input">你的答案</label>
+          <input id="answer-input" name="answer" type="text" placeholder="输入歌曲名，例如：小星星" maxlength="50" required />
+          <button id="submit-answer-btn" class="primary-btn" type="submit">提交答案</button>
+        </form>
+
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <button id="next-question-btn" class="primary-btn hidden" type="button">下一题</button>
+      </div>
+    </section>
+
+    <section id="result-view" class="view" aria-labelledby="result-title">
+      <div class="card result-card">
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <p class="eyebrow">挑战完成！</p>
+        <h2 id="result-title"><span id="correct-count">0</span>/10</h2>
+        <p class="final-score">最终得分：<strong id="final-score">0</strong> 分</p>
+        <p id="game-rating" class="rating-text">继续加油！</p>
+
+        <div class="stats-grid">
+          <div class="stat-pill">
+            <span class="stat-label">历史最高分</span>
+            <strong id="result-best-score">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">最近成绩</span>
+            <strong id="recent-score">0</strong>
+          </div>
+        </div>
+
+        <button id="restart-game-btn" class="primary-btn" type="button">再来一局</button>
+        <button id="back-home-btn" class="secondary-btn" type="button">返回首页</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
