@@ -6,9 +6,9 @@
 
 ```json
 {
-  "title": "晴天",
-  "artist": "周杰伦",
-  "audio": "audio/qingtian.mp3",
+  "title": "突然好想你",
+  "artist": "五月天",
+  "audio": "audio/mayday-suddenly-missing-you.mp3",
   "startTime": 20,
   "duration": 10
 }
