@@ -1,132 +1,141 @@
 [
   {
     "id": 1,
-    "title": "突然好想你",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
+    "title": "小星星",
+    "artist": "传统旋律",
+    "category": "无版权 / 公有领域",
     "difficulty": "easy",
-    "audio": "audio/clips/mayday/suddenly-missing-you.mp3",
+    "audio": "audio/clips/twinkle-twinkle-little-star.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/suddenly-missing-you.mp3",
-    "sourceStartTime": 58,
-    "aliases": ["突然 好想你", "突然很想你", "Mayday 突然好想你", "五月天 突然好想你"]
+    "aliases": [
+      "一闪一闪亮晶晶",
+      "Twinkle Twinkle Little Star",
+      "Twinkle Little Star"
+    ]
   },
   {
     "id": 2,
-    "title": "倔强",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
+    "title": "欢乐颂",
+    "artist": "贝多芬",
+    "category": "无版权 / 古典",
     "difficulty": "easy",
-    "audio": "audio/clips/mayday/stubborn.mp3",
+    "audio": "audio/clips/ode-to-joy.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/stubborn.mp3",
-    "sourceStartTime": 69,
-    "aliases": ["倔 强", "倔強", "Mayday 倔强", "五月天 倔强"]
+    "aliases": [
+      "Ode to Joy",
+      "贝多芬欢乐颂"
+    ]
   },
   {
     "id": 3,
-    "title": "温柔",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
+    "title": "两只老虎",
+    "artist": "法国传统旋律",
+    "category": "无版权 / 公有领域",
     "difficulty": "easy",
-    "audio": "audio/clips/mayday/tenderness.mp3",
+    "audio": "audio/clips/frere-jacques.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/tenderness.mp3",
-    "sourceStartTime": 47,
-    "aliases": ["溫柔", "还你自由版", "温柔还你自由版", "Mayday 温柔", "五月天 温柔"]
+    "aliases": [
+      "Frere Jacques",
+      "Frère Jacques"
+    ]
   },
   {
     "id": 4,
-    "title": "知足",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
+    "title": "伦敦桥",
+    "artist": "英国传统旋律",
+    "category": "无版权 / 公有领域",
     "difficulty": "easy",
-    "audio": "audio/clips/mayday/contentment.mp3",
+    "audio": "audio/clips/london-bridge.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/contentment.mp3",
-    "sourceStartTime": 52,
-    "aliases": ["知 足", "Contentment", "Mayday 知足", "五月天 知足"]
+    "aliases": [
+      "London Bridge",
+      "London Bridge Is Falling Down"
+    ]
   },
   {
     "id": 5,
-    "title": "你不是真正的快乐",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
-    "difficulty": "normal",
-    "audio": "audio/clips/mayday/you-are-not-truly-happy.mp3",
+    "title": "铃儿响叮当",
+    "artist": "James Lord Pierpont",
+    "category": "无版权 / 公有领域",
+    "difficulty": "easy",
+    "audio": "audio/clips/jingle-bells.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/you-are-not-truly-happy.mp3",
-    "sourceStartTime": 64,
-    "aliases": ["你不是真正快乐", "你不是真正的快樂", "不是真正的快乐", "Mayday 你不是真正的快乐", "五月天 你不是真正的快乐"]
+    "aliases": [
+      "Jingle Bells",
+      "圣诞铃声"
+    ]
   },
   {
     "id": 6,
-    "title": "恋爱ING",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
+    "title": "玛丽有只小羊羔",
+    "artist": "美国传统旋律",
+    "category": "无版权 / 公有领域",
     "difficulty": "normal",
-    "audio": "audio/clips/mayday/love-ing.mp3",
+    "audio": "audio/clips/mary-had-a-little-lamb.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/love-ing.mp3",
-    "sourceStartTime": 40,
-    "aliases": ["恋爱ing", "恋爱 ING", "戀愛ING", "Love ING", "Mayday 恋爱ING", "五月天 恋爱ING"]
+    "aliases": [
+      "Mary Had a Little Lamb",
+      "玛丽的小羊"
+    ]
   },
   {
     "id": 7,
-    "title": "离开地球表面",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
+    "title": "划小船",
+    "artist": "传统童谣",
+    "category": "无版权 / 公有领域",
     "difficulty": "normal",
-    "audio": "audio/clips/mayday/jump.mp3",
+    "audio": "audio/clips/row-row-row-your-boat.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/jump.mp3",
-    "sourceStartTime": 42,
-    "aliases": ["離開地球表面", "Jump", "离开地球", "Mayday 离开地球表面", "五月天 离开地球表面"]
+    "aliases": [
+      "Row Row Row Your Boat",
+      "Row Your Boat"
+    ]
   },
   {
     "id": 8,
-    "title": "后来的我们",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
+    "title": "友谊地久天长",
+    "artist": "苏格兰传统旋律",
+    "category": "无版权 / 公有领域",
     "difficulty": "normal",
-    "audio": "audio/clips/mayday/here-after-us.mp3",
+    "audio": "audio/clips/auld-lang-syne.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/here-after-us.mp3",
-    "sourceStartTime": 61,
-    "aliases": ["後來的我們", "后来我们", "Here After Us", "Mayday 后来的我们", "五月天 后来的我们"]
+    "aliases": [
+      "Auld Lang Syne",
+      "友谊万岁"
+    ]
   },
   {
     "id": 9,
-    "title": "星空",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
+    "title": "绿袖子",
+    "artist": "英国传统旋律",
+    "category": "无版权 / 公有领域",
     "difficulty": "hard",
-    "audio": "audio/clips/mayday/starry-sky.mp3",
+    "audio": "audio/clips/greensleeves.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/starry-sky.mp3",
-    "sourceStartTime": 55,
-    "aliases": ["星 空", "Starry Sky", "Mayday 星空", "五月天 星空"]
+    "aliases": [
+      "Greensleeves"
+    ]
   },
   {
     "id": 10,
-    "title": "派对动物",
-    "artist": "五月天",
-    "category": "华语 / 五月天",
+    "title": "洋基歌",
+    "artist": "美国传统旋律",
+    "category": "无版权 / 公有领域",
     "difficulty": "hard",
-    "audio": "audio/clips/mayday/party-animal.mp3",
+    "audio": "audio/clips/yankee-doodle.wav",
     "startTime": 0,
     "duration": 10,
-    "sourceAudio": "audio/source/mayday/party-animal.mp3",
-    "sourceStartTime": 38,
-    "aliases": ["派對動物", "派对 动物", "Party Animal", "Mayday 派对动物", "五月天 派对动物"]
+    "aliases": [
+      "Yankee Doodle"
+    ]
   }
 ]

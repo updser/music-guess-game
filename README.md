@@ -2,7 +2,9 @@
 
 Music Guess 是一个移动端优先的“听音乐片段猜歌曲”小游戏 Web MVP。用户进入页面后可以随机挑战 10 首歌曲，通过播放音乐片段、输入歌曲名称、系统判断答案并计算积分，最终生成挑战成绩。
 
-当前版本为 v0.1 纯前端 MVP：不接入后端、不做账号系统、不实现排行榜或多人玩法。题库已按需求切回五月天主题；仓库只包含题库配置和本地裁切流程，不内置五月天或其他商业版权歌曲录音。
+当前版本为 v0.1 纯前端 MVP：不接入后端、不做账号系统、不实现排行榜或多人玩法。为了保证能直接试玩，默认题库使用无版权/公有领域/传统旋律的合成测试音频，例如《小星星》《欢乐颂》《两只老虎》等。
+
+项目同时保留了五月天题库模板 `data/mayday-songs.json` 和本地授权音频裁切流程；如果未来拥有合法授权音频，可以切换到五月天主题。
 
 ## 功能特性
 
@@ -13,30 +15,31 @@ Music Guess 是一个移动端优先的“听音乐片段猜歌曲”小游戏 W
 - 答案输入与基础智能匹配
   - 去除空格
   - 忽略大小写
-  - 支持“五月天 + 歌名”
-  - 支持繁简体/英文/常见别名
+  - 支持“歌手 + 歌名”
+  - 支持中文名、英文名和常见别名
   - 支持简单模糊匹配
 - 答对一题 +10 分，答错 0 分
 - 结束后展示正确题数、最终得分、游戏评价
 - 支持 GitHub Pages 静态部署
-- 提供本地授权音频裁切脚本，方便把完整音频裁成 10 秒猜歌片段
+- 默认内置无版权合成片段，可直接验证猜曲体验
+- 提供本地授权音频裁切脚本，方便后续切换到真实授权歌曲片段
 
-## 当前五月天题库
+## 当前默认无版权题库
 
-`data/songs.json` 默认包含 10 首五月天歌曲：
+`data/songs.json` 默认包含 10 首无版权/公有领域/传统旋律：
 
-1. 突然好想你
-2. 倔强
-3. 温柔
-4. 知足
-5. 你不是真正的快乐
-6. 恋爱ING
-7. 离开地球表面
-8. 后来的我们
-9. 星空
-10. 派对动物
+1. 小星星
+2. 欢乐颂
+3. 两只老虎
+4. 伦敦桥
+5. 铃儿响叮当
+6. 玛丽有只小羊羔
+7. 划小船
+8. 友谊地久天长
+9. 绿袖子
+10. 洋基歌
 
-> 注意：这些歌曲的商业录音受版权保护。本仓库不会下载、生成或提交五月天原曲片段。你需要自行准备拥有合法授权或自有使用权的音频文件。
+这些音频由 `scripts/generate-demo-clips.py` 合成生成，位于 `audio/clips/`，用于 MVP 试玩和功能验证。
 
 ## 使用方法
 
@@ -54,45 +57,39 @@ python3 -m http.server 8080
 http://localhost:8080
 ```
 
-如果还没有生成音频片段，页面会提示“音频待添加”。
+默认无版权版本可以直接点击“开始挑战”试玩。
 
-### 2. 准备五月天音频并裁切片段
+### 2. 重新生成无版权试玩音频
 
-把你拥有合法授权或自有使用权的完整音频放到 `audio/source/mayday/`，文件名与 `data/songs.json` 保持一致：
+如需重新生成当前默认题库的合成音频，可运行：
 
-| 歌曲 | 源音频文件 |
-| --- | --- |
-| 突然好想你 | `audio/source/mayday/suddenly-missing-you.mp3` |
-| 倔强 | `audio/source/mayday/stubborn.mp3` |
-| 温柔 | `audio/source/mayday/tenderness.mp3` |
-| 知足 | `audio/source/mayday/contentment.mp3` |
-| 你不是真正的快乐 | `audio/source/mayday/you-are-not-truly-happy.mp3` |
-| 恋爱ING | `audio/source/mayday/love-ing.mp3` |
-| 离开地球表面 | `audio/source/mayday/jump.mp3` |
-| 后来的我们 | `audio/source/mayday/here-after-us.mp3` |
-| 星空 | `audio/source/mayday/starry-sky.mp3` |
-| 派对动物 | `audio/source/mayday/party-animal.mp3` |
+```bash
+python3 scripts/generate-demo-clips.py
+```
 
-然后运行：
+脚本会生成 `audio/clips/*.wav`。
+
+### 3. 切换到五月天授权音频模板（可选）
+
+仓库中保留了五月天题库模板：
+
+```text
+data/mayday-songs.json
+```
+
+如果你拥有合法授权或自有使用权的五月天完整音频，可以：
+
+1. 用 `data/mayday-songs.json` 替换 `data/songs.json`。
+2. 将完整音频放到 `audio/source/mayday/`，文件名与模板中的 `sourceAudio` 对应。
+3. 运行：
 
 ```bash
 python3 scripts/generate-clips.py
 ```
 
-脚本会根据 `sourceStartTime` 和 `duration` 裁切片段，输出到 `audio/clips/mayday/`，并把每首歌的 `startTime` 设置为 `0`，这样浏览器播放的就是已经裁好的 10 秒片段。
+脚本会根据 `sourceStartTime` 和 `duration` 裁切片段，输出到 `audio/clips/mayday/`，并把每首歌的 `startTime` 设置为 `0`。
 
-### 3. 调整片段位置
-
-如果某首歌听起来不够明显，可以修改 `data/songs.json` 中对应歌曲的：
-
-- `sourceStartTime`：从完整音频的第几秒开始裁切
-- `duration`：裁切多少秒，当前默认 10 秒
-
-修改后重新运行：
-
-```bash
-python3 scripts/generate-clips.py
-```
+> 注意：五月天商业录音受版权保护。本仓库不会下载、生成或提交五月天原曲片段。正式发布前请确认你拥有对应音频的使用和分发授权。
 
 ### 4. GitHub Pages 部署
 
@@ -102,7 +99,7 @@ python3 scripts/generate-clips.py
 4. Branch 选择 `main`，目录选择 `/root`。
 5. 保存后等待 GitHub Pages 生成访问地址。
 
-如果需要在 GitHub Pages 上直接播放五月天片段，请确保你对这些片段拥有发布授权，再提交生成的 `audio/clips/mayday/*.mp3` 文件。当前 `.gitignore` 默认忽略这些生成片段，避免误提交未授权音频；确认授权后可以按需调整。
+默认无版权版本的音频已在仓库中，可直接由 GitHub Pages 托管。
 
 ## 项目结构
 
@@ -116,11 +113,13 @@ music-guess-game
 │   ├── game.js
 │   └── storage.js
 ├── data/
-│   └── songs.json
+│   ├── songs.json
+│   └── mayday-songs.json
 ├── audio/
 │   ├── README.md
 │   ├── clips/
 │   │   ├── README.md
+│   │   ├── *.wav
 │   │   └── mayday/
 │   │       └── README.md
 │   └── source/
@@ -141,15 +140,15 @@ music-guess-game
 | --- | --- | --- |
 | `id` | number | 歌曲唯一 ID |
 | `title` | string | 歌曲名称 |
-| `artist` | string | 歌手 |
-| `category` | string | 分类，例如华语 / 五月天 |
+| `artist` | string | 歌手、作曲者或来源 |
+| `category` | string | 分类，例如无版权 / 公有领域、华语 / 五月天 |
 | `difficulty` | string | 难度，例如 easy、normal、hard |
 | `audio` | string | Web 游戏播放的片段文件路径 |
-| `startTime` | number | 片段播放开始时间，裁切后通常为 0 |
+| `startTime` | number | 播放开始时间，单位秒；裁切后的片段通常为 0 |
 | `duration` | number | 播放时长，单位秒 |
-| `sourceAudio` | string | 本地完整源音频路径，用于裁切脚本 |
-| `sourceStartTime` | number | 从完整源音频第几秒开始裁切 |
 | `aliases` | string[] | 可选别名，用于支持多种答案输入 |
+| `sourceAudio` | string | 可选，本地完整源音频路径，用于裁切脚本 |
+| `sourceStartTime` | number | 可选，从完整源音频第几秒开始裁切 |
 
 ## 开发说明
 
@@ -158,16 +157,16 @@ music-guess-game
 - `js/storage.js` 负责 localStorage 读写。
 - `js/app.js` 负责页面事件绑定与 UI 渲染。
 - CSS 采用移动端优先布局，目标保证 375px 宽度无横向滚动。
+- `scripts/generate-demo-clips.py` 负责生成当前无版权合成试玩音频。
 - `scripts/generate-clips.py` 负责从用户提供的授权源音频裁切片段。
-- `scripts/generate-demo-clips.py` 保留为开发测试用的公有领域旋律生成工具，不参与五月天题库。
 
 ## 开发计划
 
-- v0.1：完成纯前端五月天猜曲 MVP（当前版本）。
+- v0.1：完成纯前端无版权猜曲 MVP（当前版本）。
 - v0.2：增加动漫歌曲、游戏音乐、分类系统、难度系统。
 - v0.3：增加排行榜、成就系统。
 - v1.0：迁移微信小游戏，实现好友挑战。
 
 ## 注意
 
-本项目不包含五月天商业歌曲录音，也不会自动下载第三方音乐。正式上线前请确保所有音频资源拥有合法授权。
+默认题库使用无版权/公有领域/传统旋律的合成音频，可用于 MVP 试玩。若切换到商业歌曲，请确保所有音频资源拥有合法授权。

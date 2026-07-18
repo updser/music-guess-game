@@ -85,16 +85,16 @@
 
       elements.startGameBtn.disabled = false;
       elements.startGameBtn.textContent = "开始挑战";
-      elements.dataStatus.textContent = `已加载 ${songs.length} 首五月天歌曲，正在检查音频片段…`;
+      elements.dataStatus.textContent = `已加载 ${songs.length} 首无版权歌曲，正在检查音频片段…`;
 
       const missingCount = await getMissingAudioCount(songs);
       if (missingCount > 0) {
         elements.startGameBtn.textContent = "开始挑战（音频待添加）";
-        elements.dataStatus.textContent = `已加载 ${songs.length} 首五月天歌曲；还有 ${missingCount} 个音频片段未生成。请先把授权音频放入 audio/source/mayday/ 并运行裁切脚本。`;
+        elements.dataStatus.textContent = `已加载 ${songs.length} 首歌曲；还有 ${missingCount} 个音频片段未找到。请检查 data/songs.json 的 audio 路径。`;
         return;
       }
 
-      elements.dataStatus.textContent = `已加载 ${songs.length} 首五月天歌曲，音频片段已就绪。`;
+      elements.dataStatus.textContent = `已加载 ${songs.length} 首无版权歌曲，音频片段已就绪，可直接试玩。`;
     } catch (error) {
       console.error(error);
       elements.dataStatus.textContent = "歌曲库加载失败，请通过本地服务器或 GitHub Pages 打开页面。";
@@ -119,7 +119,7 @@
     elements.answerInput.value = "";
     elements.answerInput.disabled = false;
     elements.submitAnswerBtn.disabled = false;
-    elements.feedback.textContent = "听到五月天片段后输入歌名；歌名、五月天 + 歌名或常见别名都可以。";
+    elements.feedback.textContent = "听到旋律后输入歌名；中文名、英文名或常见别名都可以。";
     elements.feedback.className = "feedback";
     elements.nextQuestionBtn.classList.add("hidden");
     elements.answerInput.focus();
@@ -138,7 +138,7 @@
       }, duration * 1000);
     } catch (error) {
       const song = game.state.song;
-      resetPlayUi(`音频缺失：${song ? song.audio : "未知路径"}。请先放入授权音频并运行裁切脚本。`);
+      resetPlayUi(`音频缺失：${song ? song.audio : "未知路径"}。请检查本地音频文件或重新生成片段。`);
       console.warn(error);
     }
   }

@@ -1,6 +1,10 @@
 # Mayday Source Audio
 
-把你拥有合法授权或自有使用权的五月天完整音频放在这里，并使用 `data/songs.json` 中对应的文件名：
+这里用于放置你拥有合法授权或自有使用权的五月天完整音频。
+
+当前默认版本使用无版权/公有领域旋律，不需要本目录中的音频。
+
+如果未来要切换到五月天模板，可使用 `data/mayday-songs.json` 中对应的文件名：
 
 | 歌曲 | 文件名 |
 | --- | --- |
@@ -20,7 +24,5 @@
 ```bash
 python3 scripts/generate-clips.py
 ```
-
-脚本会按 `sourceStartTime` 和 `duration` 裁切 10 秒片段到 `audio/clips/mayday/`，并把 `startTime` 归零，方便浏览器直接播放片段文件。
 
 请不要提交未获授权的完整音频文件。

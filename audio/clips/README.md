@@ -2,16 +2,12 @@
 
 本目录保存 Web 游戏直接播放的短音频片段。
 
-当前五月天题库期望片段位于：
+当前默认题库引用这里的无版权/公有领域/传统旋律 `.wav` 合成测试音频，可直接试玩。
 
-```text
-audio/clips/mayday/
-```
-
-生成方式：
+重新生成：
 
 ```bash
-python3 scripts/generate-clips.py
+python3 scripts/generate-demo-clips.py
 ```
 
-目录下仍保留了一组公有领域/传统旋律 `.wav` 测试音频，方便开发时排查 HTML5 Audio 播放问题；当前 `data/songs.json` 不再引用它们。
+`audio/clips/mayday/` 保留给未来授权五月天音频片段使用；当前默认 `data/songs.json` 不引用五月天片段。
