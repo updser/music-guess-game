@@ -6,3 +6,5 @@ audio/source/*
 !audio/source/mayday/README.md
 audio/clips/mayday/*.mp3
 !audio/clips/mayday/README.md
+audio/midi/mayday/*.mid
+!audio/midi/mayday/README.md

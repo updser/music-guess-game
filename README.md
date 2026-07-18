@@ -2,9 +2,9 @@
 
 Music Guess 是一个移动端优先的“听音乐片段猜歌曲”小游戏 Web MVP。用户进入页面后可以随机挑战 10 首歌曲，通过播放音乐片段、输入歌曲名称、系统判断答案并计算积分，最终生成挑战成绩。
 
-当前版本为 v0.1 纯前端 MVP：不接入后端、不做账号系统、不实现排行榜或多人玩法。为了保证能直接试玩，默认题库使用无版权/公有领域/传统旋律的合成测试音频，例如《小星星》《欢乐颂》《两只老虎》等。
+当前版本为 v0.1 纯前端 MVP：不接入后端、不做账号系统、不实现排行榜或多人玩法。为了保证能直接试玩，默认题库使用无版权/公有领域/传统旋律的合成测试音频与 MIDI，例如《小星星》《欢乐颂》《两只老虎》等。
 
-项目同时保留了五月天题库模板 `data/mayday-songs.json` 和本地授权音频裁切流程；如果未来拥有合法授权音频，可以切换到五月天主题。
+项目同时保留了五月天题库模板 `data/mayday-songs.json`、授权音频裁切流程和 MIDI 占位路径；如果未来拥有合法授权音频或自制/授权 MIDI，可以切换到五月天主题。
 
 ## 功能特性
 
@@ -12,6 +12,7 @@ Music Guess 是一个移动端优先的“听音乐片段猜歌曲”小游戏 W
 - 本地历史最高分、挑战次数、最近成绩记录
 - 10 题随机挑战流程
 - HTML5 Audio 播放指定 `startTime` 开始、持续 `duration` 秒的音乐片段
+- 支持 `.mid` 文件播放：浏览器读取 MIDI 后用 Web Audio API 合成播放，优先 MIDI，失败时回退到 `audio` 音频
 - 答案输入与基础智能匹配
   - 去除空格
   - 忽略大小写
@@ -21,7 +22,7 @@ Music Guess 是一个移动端优先的“听音乐片段猜歌曲”小游戏 W
 - 答对一题 +10 分，答错 0 分
 - 结束后展示正确题数、最终得分、游戏评价
 - 支持 GitHub Pages 静态部署
-- 默认内置无版权合成片段，可直接验证猜曲体验
+- 默认内置无版权合成 WAV 与 MIDI 片段，可直接验证猜曲体验
 - 提供本地授权音频裁切脚本，方便后续切换到真实授权歌曲片段
 
 ## 当前默认无版权题库
@@ -39,7 +40,7 @@ Music Guess 是一个移动端优先的“听音乐片段猜歌曲”小游戏 W
 9. 绿袖子
 10. 洋基歌
 
-这些音频由 `scripts/generate-demo-clips.py` 合成生成，位于 `audio/clips/`，用于 MVP 试玩和功能验证。
+这些 WAV 音频由 `scripts/generate-demo-clips.py` 合成生成，位于 `audio/clips/`；对应 MIDI 由 `scripts/generate-demo-midi.py` 生成，位于 `audio/midi/`，用于 MVP 试玩和功能验证。
 
 ## 使用方法
 
@@ -59,7 +60,7 @@ http://localhost:8080
 
 默认无版权版本可以直接点击“开始挑战”试玩。
 
-### 2. 重新生成无版权试玩音频
+### 2. 重新生成无版权试玩音频 / MIDI
 
 如需重新生成当前默认题库的合成音频，可运行：
 
@@ -69,7 +70,15 @@ python3 scripts/generate-demo-clips.py
 
 脚本会生成 `audio/clips/*.wav`。
 
-### 3. 切换到五月天授权音频模板（可选）
+如需重新生成当前默认题库的 MIDI，可运行：
+
+```bash
+python3 scripts/generate-demo-midi.py
+```
+
+脚本会生成 `audio/midi/*.mid`。
+
+### 3. 切换到五月天授权音频 / MIDI 模板（可选）
 
 仓库中保留了五月天题库模板：
 
@@ -89,7 +98,9 @@ python3 scripts/generate-clips.py
 
 脚本会根据 `sourceStartTime` 和 `duration` 裁切片段，输出到 `audio/clips/mayday/`，并把每首歌的 `startTime` 设置为 `0`。
 
-> 注意：五月天商业录音受版权保护。本仓库不会下载、生成或提交五月天原曲片段。正式发布前请确认你拥有对应音频的使用和分发授权。
+如果你拥有合法授权或自行制作的五月天 MIDI，可以直接放到 `audio/midi/mayday/`，文件名与 `data/mayday-songs.json` 中的 `midi` 字段对应。页面会优先尝试播放 `midi`，失败时再播放 `audio`。
+
+> 注意：五月天商业录音及歌曲旋律/编曲可能受版权保护。本仓库不会下载、扒谱、生成或提交五月天原曲片段 / MIDI。正式发布前请确认你拥有对应素材的使用和分发授权。
 
 ### 4. GitHub Pages 部署
 
@@ -122,13 +133,19 @@ music-guess-game
 │   │   ├── *.wav
 │   │   └── mayday/
 │   │       └── README.md
+│   ├── midi/
+│   │   ├── README.md
+│   │   ├── *.mid
+│   │   └── mayday/
+│   │       └── README.md
 │   └── source/
 │       ├── README.md
 │       └── mayday/
 │           └── README.md
 ├── scripts/
 │   ├── generate-clips.py
-│   └── generate-demo-clips.py
+│   ├── generate-demo-clips.py
+│   └── generate-demo-midi.py
 └── README.md
 ```
 
@@ -143,7 +160,9 @@ music-guess-game
 | `artist` | string | 歌手、作曲者或来源 |
 | `category` | string | 分类，例如无版权 / 公有领域、华语 / 五月天 |
 | `difficulty` | string | 难度，例如 easy、normal、hard |
-| `audio` | string | Web 游戏播放的片段文件路径 |
+| `audio` | string | Web 游戏播放的 WAV/MP3 片段文件路径，MIDI 不可用时作为回退 |
+| `midi` | string | 可选，Web 游戏优先播放的 MIDI 文件路径 |
+| `midiStartTime` | number | 可选，MIDI 播放开始时间，单位秒；未设置时使用 `startTime` |
 | `startTime` | number | 播放开始时间，单位秒；裁切后的片段通常为 0 |
 | `duration` | number | 播放时长，单位秒 |
 | `aliases` | string[] | 可选别名，用于支持多种答案输入 |
@@ -158,7 +177,9 @@ music-guess-game
 - `js/app.js` 负责页面事件绑定与 UI 渲染。
 - CSS 采用移动端优先布局，目标保证 375px 宽度无横向滚动。
 - `scripts/generate-demo-clips.py` 负责生成当前无版权合成试玩音频。
+- `scripts/generate-demo-midi.py` 负责生成当前无版权 MIDI 试玩文件。
 - `scripts/generate-clips.py` 负责从用户提供的授权源音频裁切片段。
+- 当前 MIDI 播放器面向“短片段 / 简单主旋律 MIDI”场景，用 Web Audio 的合成器播放音高，不等同于完整商用 MIDI 播放器；复杂 MIDI 的音色、鼓组、踏板和弯音等效果可能不会完整还原。
 
 ## 开发计划
 
@@ -169,4 +190,4 @@ music-guess-game
 
 ## 注意
 
-默认题库使用无版权/公有领域/传统旋律的合成音频，可用于 MVP 试玩。若切换到商业歌曲，请确保所有音频资源拥有合法授权。
+默认题库使用无版权/公有领域/传统旋律的合成音频与 MIDI，可用于 MVP 试玩。若切换到商业歌曲，请确保所有音频、MIDI、旋律和编曲素材拥有合法授权。

@@ -42,6 +42,11 @@
     elements.playStatus.textContent = statusText;
   }
 
+  function setPlayControlsDisabled(disabled) {
+    elements.playBtn.disabled = disabled;
+    elements.replayBtn.disabled = disabled;
+  }
+
   function showView(viewName) {
     [elements.homeView, elements.gameView, elements.resultView].forEach((view) => {
       view.classList.remove("view-active");
@@ -57,17 +62,27 @@
     elements.recentScore.textContent = stats.recentScore;
   }
 
-  async function hasPlayableAudio(song) {
+  async function pathExists(path) {
+    if (!path) return false;
+
     try {
-      const response = await fetch(song.audio, { method: "HEAD", cache: "no-cache" });
+      const response = await fetch(path, { method: "HEAD", cache: "no-cache" });
       return response.ok;
     } catch (error) {
       return false;
     }
   }
 
-  async function getMissingAudioCount(songList) {
-    const results = await Promise.all(songList.map(hasPlayableAudio));
+  async function hasPlayableMedia(song) {
+    const mediaPaths = [song.midi, song.audio].filter(Boolean);
+    if (mediaPaths.length === 0) return false;
+
+    const results = await Promise.all(mediaPaths.map(pathExists));
+    return results.some(Boolean);
+  }
+
+  async function getMissingMediaCount(songList) {
+    const results = await Promise.all(songList.map(hasPlayableMedia));
     return results.filter((ready) => !ready).length;
   }
 
@@ -85,16 +100,16 @@
 
       elements.startGameBtn.disabled = false;
       elements.startGameBtn.textContent = "开始挑战";
-      elements.dataStatus.textContent = `已加载 ${songs.length} 首无版权歌曲，正在检查音频片段…`;
+      elements.dataStatus.textContent = `已加载 ${songs.length} 首无版权歌曲，正在检查 MIDI / 音频片段…`;
 
-      const missingCount = await getMissingAudioCount(songs);
+      const missingCount = await getMissingMediaCount(songs);
       if (missingCount > 0) {
         elements.startGameBtn.textContent = "开始挑战（音频待添加）";
-        elements.dataStatus.textContent = `已加载 ${songs.length} 首歌曲；还有 ${missingCount} 个音频片段未找到。请检查 data/songs.json 的 audio 路径。`;
+        elements.dataStatus.textContent = `已加载 ${songs.length} 首歌曲；还有 ${missingCount} 个 MIDI / 音频片段未找到。请检查 data/songs.json 的 midi 或 audio 路径。`;
         return;
       }
 
-      elements.dataStatus.textContent = `已加载 ${songs.length} 首无版权歌曲，音频片段已就绪，可直接试玩。`;
+      elements.dataStatus.textContent = `已加载 ${songs.length} 首无版权歌曲，MIDI / 音频片段已就绪，可直接试玩。`;
     } catch (error) {
       console.error(error);
       elements.dataStatus.textContent = "歌曲库加载失败，请通过本地服务器或 GitHub Pages 打开页面。";
@@ -129,6 +144,7 @@
     if (!game) return;
 
     try {
+      setPlayControlsDisabled(true);
       elements.playStatus.textContent = "正在播放片段…";
       elements.playBtn.textContent = "Ⅱ";
       const duration = await game.playCurrentFragment();
@@ -138,8 +154,10 @@
       }, duration * 1000);
     } catch (error) {
       const song = game.state.song;
-      resetPlayUi(`音频缺失：${song ? song.audio : "未知路径"}。请检查本地音频文件或重新生成片段。`);
+      resetPlayUi(`片段缺失：${song ? (song.midi || song.audio) : "未知路径"}。请检查本地 MIDI / 音频文件或重新生成片段。`);
       console.warn(error);
+    } finally {
+      setPlayControlsDisabled(false);
     }
   }
 

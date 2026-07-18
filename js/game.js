@@ -92,6 +92,241 @@
     });
   }
 
+
+
+  function readText(view, offset, length) {
+    let text = "";
+    for (let i = 0; i < length; i += 1) {
+      text += String.fromCharCode(view.getUint8(offset + i));
+    }
+    return text;
+  }
+
+  function readVarLength(view, cursor) {
+    let value = 0;
+    let byte = 0;
+    do {
+      byte = view.getUint8(cursor.offset);
+      cursor.offset += 1;
+      value = (value << 7) + (byte & 0x7f);
+    } while (byte & 0x80);
+    return value;
+  }
+
+  function midiNoteToFrequency(noteNumber) {
+    return 440 * (2 ** ((noteNumber - 69) / 12));
+  }
+
+  function parseMidiFile(arrayBuffer) {
+    const view = new DataView(arrayBuffer);
+    if (readText(view, 0, 4) !== "MThd") {
+      throw new Error("不是有效的 MIDI 文件");
+    }
+
+    const headerLength = view.getUint32(4);
+    const trackCount = view.getUint16(10);
+    const division = view.getUint16(12);
+    if (division & 0x8000) {
+      throw new Error("暂不支持 SMPTE time division 的 MIDI 文件");
+    }
+
+    const rawEvents = [];
+    let offset = 8 + headerLength;
+
+    for (let trackIndex = 0; trackIndex < trackCount; trackIndex += 1) {
+      if (readText(view, offset, 4) !== "MTrk") break;
+      const trackLength = view.getUint32(offset + 4);
+      const trackEnd = offset + 8 + trackLength;
+      const cursor = { offset: offset + 8 };
+      let tick = 0;
+      let runningStatus = null;
+
+      while (cursor.offset < trackEnd) {
+        tick += readVarLength(view, cursor);
+        let status = view.getUint8(cursor.offset);
+
+        if (status < 0x80) {
+          if (runningStatus === null) {
+            throw new Error("MIDI running status 缺失");
+          }
+          status = runningStatus;
+        } else {
+          cursor.offset += 1;
+          if (status < 0xf0) runningStatus = status;
+        }
+
+        if (status === 0xff) {
+          const metaType = view.getUint8(cursor.offset);
+          cursor.offset += 1;
+          const length = readVarLength(view, cursor);
+          if (metaType === 0x51 && length === 3) {
+            const tempo = (view.getUint8(cursor.offset) << 16) + (view.getUint8(cursor.offset + 1) << 8) + view.getUint8(cursor.offset + 2);
+            rawEvents.push({ type: "tempo", tick, tempo });
+          }
+          cursor.offset += length;
+          continue;
+        }
+
+        if (status === 0xf0 || status === 0xf7) {
+          const length = readVarLength(view, cursor);
+          cursor.offset += length;
+          continue;
+        }
+
+        const command = status & 0xf0;
+        const data1 = view.getUint8(cursor.offset);
+        cursor.offset += 1;
+        const hasTwoDataBytes = ![0xc0, 0xd0].includes(command);
+        const data2 = hasTwoDataBytes ? view.getUint8(cursor.offset) : 0;
+        if (hasTwoDataBytes) cursor.offset += 1;
+
+        if (command === 0x90 && data2 > 0) {
+          rawEvents.push({ type: "noteOn", tick, channel: status & 0x0f, note: data1, velocity: data2 });
+        } else if (command === 0x80 || (command === 0x90 && data2 === 0)) {
+          rawEvents.push({ type: "noteOff", tick, channel: status & 0x0f, note: data1 });
+        }
+      }
+
+      offset = trackEnd;
+    }
+
+    rawEvents.sort((a, b) => {
+      if (a.tick !== b.tick) return a.tick - b.tick;
+      if (a.type === "tempo") return -1;
+      if (b.type === "tempo") return 1;
+      return 0;
+    });
+
+    const notes = [];
+    const activeNotes = new Map();
+    let currentTick = 0;
+    let currentTime = 0;
+    let tempo = 500000;
+
+    rawEvents.forEach((event) => {
+      const deltaTicks = event.tick - currentTick;
+      currentTime += (deltaTicks * tempo) / division / 1000000;
+      currentTick = event.tick;
+
+      if (event.type === "tempo") {
+        tempo = event.tempo;
+        return;
+      }
+
+      const key = `${event.channel || 0}:${event.note}`;
+      if (event.type === "noteOn") {
+        if (activeNotes.has(key)) {
+          const previous = activeNotes.get(key);
+          const previousDuration = Math.max(currentTime - previous.start, 0.05);
+          notes.push({ ...previous, duration: previousDuration });
+        }
+        activeNotes.set(key, {
+          start: currentTime,
+          note: event.note,
+          velocity: event.velocity / 127
+        });
+      } else if (event.type === "noteOff" && activeNotes.has(key)) {
+        const active = activeNotes.get(key);
+        activeNotes.delete(key);
+        const duration = Math.max(currentTime - active.start, 0.05);
+        notes.push({ ...active, duration });
+      }
+    });
+
+    return notes.sort((a, b) => a.start - b.start);
+  }
+
+  class MidiSynthPlayer {
+    constructor() {
+      this.context = null;
+      this.nodes = [];
+      this.stopTimer = null;
+      this.cache = new Map();
+    }
+
+    async loadNotes(url) {
+      if (this.cache.has(url)) return this.cache.get(url);
+      const response = await fetch(url, { cache: "no-cache" });
+      if (!response.ok) {
+        throw new Error(`MIDI 文件加载失败：${url}`);
+      }
+      const notes = parseMidiFile(await response.arrayBuffer());
+      this.cache.set(url, notes);
+      return notes;
+    }
+
+    async play(url, duration = 10, startTime = 0) {
+      this.stop();
+      const notes = await this.loadNotes(url);
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        throw new Error("当前浏览器不支持 Web Audio API");
+      }
+
+      this.context = this.context || new AudioContextClass();
+      if (this.context.state === "suspended") {
+        await this.context.resume();
+      }
+
+      const now = this.context.currentTime + 0.04;
+      const clipStart = Number(startTime) || 0;
+      const clipDuration = Math.max(Number(duration) || 10, 1);
+      const clipEnd = clipStart + clipDuration;
+      const masterGain = this.context.createGain();
+      masterGain.gain.setValueAtTime(0.45, now);
+      masterGain.connect(this.context.destination);
+      this.nodes.push(masterGain);
+
+      let scheduledNoteCount = 0;
+      notes.forEach((note) => {
+        const noteStart = note.start;
+        const noteEnd = note.start + note.duration;
+        if (noteEnd <= clipStart || noteStart >= clipEnd) return;
+
+        const relativeStart = Math.max(noteStart - clipStart, 0);
+        const clippedEnd = Math.min(noteEnd - clipStart, clipDuration);
+        const playAt = now + relativeStart;
+        const stopAt = now + Math.max(clippedEnd, relativeStart + 0.05);
+
+        const oscillator = this.context.createOscillator();
+        const gain = this.context.createGain();
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(midiNoteToFrequency(note.note), playAt);
+        gain.gain.setValueAtTime(0.0001, playAt);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.03, note.velocity * 0.24), playAt + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, Math.max(playAt + 0.05, stopAt - 0.035));
+        oscillator.connect(gain);
+        gain.connect(masterGain);
+        oscillator.start(playAt);
+        oscillator.stop(stopAt + 0.02);
+        this.nodes.push(oscillator, gain);
+        scheduledNoteCount += 1;
+      });
+
+      if (scheduledNoteCount === 0) {
+        this.stop();
+        throw new Error("MIDI 片段内没有可播放音符");
+      }
+
+      this.stopTimer = window.setTimeout(() => this.stop(), clipDuration * 1000);
+      return clipDuration;
+    }
+
+    stop() {
+      window.clearTimeout(this.stopTimer);
+      this.stopTimer = null;
+      this.nodes.forEach((node) => {
+        try {
+          if (typeof node.stop === "function") node.stop(0);
+          if (typeof node.disconnect === "function") node.disconnect();
+        } catch (error) {
+          // The node may already be stopped or disconnected.
+        }
+      });
+      this.nodes = [];
+    }
+  }
+
   function shuffle(items) {
     const list = [...items];
     for (let i = list.length - 1; i > 0; i -= 1) {
@@ -121,6 +356,7 @@
       this.songs = Array.isArray(songs) ? songs : [];
       this.audio = new Audio();
       this.audio.preload = "auto";
+      this.midiPlayer = new MidiSynthPlayer();
       this.stopTimer = null;
       this.reset();
     }
@@ -158,10 +394,27 @@
     async playCurrentFragment() {
       const song = this.currentSong;
       if (!song) {
-        throw new Error("没有可播放的歌曲。请检查 songs.json 中的 audio 路径。");
+        throw new Error("没有可播放的歌曲。请检查 songs.json 中的 audio 或 midi 路径。");
       }
 
       this.stopAudio();
+      const duration = Math.max(Number(song.duration) || 10, 1);
+
+      if (song.midi) {
+        try {
+          const midiStartTime = song.midiStartTime ?? song.startTime;
+          return await this.midiPlayer.play(song.midi, duration, midiStartTime);
+        } catch (error) {
+          console.warn("MIDI 播放失败，尝试回退到音频文件", error);
+          this.midiPlayer.stop();
+          if (!song.audio) throw error;
+        }
+      }
+
+      if (!song.audio) {
+        throw new Error("歌曲缺少 audio 或 midi 路径");
+      }
+
       this.audio.src = song.audio;
       this.audio.load();
       this.audio.volume = 0.9;
@@ -171,7 +424,6 @@
       await waitForAudioEvent(this.audio, "canplay");
       await this.audio.play();
 
-      const duration = Math.max(Number(song.duration) || 10, 1);
       this.stopTimer = window.setTimeout(() => {
         this.stopAudio();
       }, duration * 1000);
@@ -181,12 +433,14 @@
 
     pauseAudio() {
       this.audio.pause();
+      this.midiPlayer.stop();
       window.clearTimeout(this.stopTimer);
       this.stopTimer = null;
     }
 
     stopAudio() {
       this.audio.pause();
+      this.midiPlayer.stop();
       window.clearTimeout(this.stopTimer);
       this.stopTimer = null;
     }
@@ -225,6 +479,7 @@
   window.MusicGuessUtils = {
     normalizeText,
     isFuzzyMatch,
-    levenshteinDistance
+    levenshteinDistance,
+    parseMidiFile
   };
 })();
