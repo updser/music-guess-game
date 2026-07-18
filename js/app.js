@@ -33,6 +33,14 @@
 
   let songs = [];
   let game = null;
+  let playUiTimer = null;
+
+  function resetPlayUi(statusText = "点击播放音乐片段") {
+    window.clearTimeout(playUiTimer);
+    playUiTimer = null;
+    elements.playBtn.textContent = "▶";
+    elements.playStatus.textContent = statusText;
+  }
 
   function showView(viewName) {
     [elements.homeView, elements.gameView, elements.resultView].forEach((view) => {
@@ -61,7 +69,7 @@
         throw new Error("歌曲库为空");
       }
 
-      elements.dataStatus.textContent = `已加载 ${songs.length} 首示例歌曲，请将音频放入 audio/ 目录后开始挑战。`;
+      elements.dataStatus.textContent = `已加载 ${songs.length} 首歌曲。当前为经典旋律猜曲版，可直接试玩。`;
       elements.startGameBtn.disabled = false;
     } catch (error) {
       console.error(error);
@@ -83,11 +91,11 @@
     elements.difficultyTag.textContent = song.difficulty || "normal";
     elements.progressBar.style.width = `${(state.questionNumber / state.totalQuestions) * 100}%`;
     elements.currentScore.textContent = state.score;
-    elements.playStatus.textContent = "点击播放音乐片段";
+    resetPlayUi();
     elements.answerInput.value = "";
     elements.answerInput.disabled = false;
     elements.submitAnswerBtn.disabled = false;
-    elements.feedback.textContent = "听到旋律后输入歌名；输入“歌手 + 歌名”也可以。";
+    elements.feedback.textContent = "听到经典旋律后输入歌名；中文名、英文名或别名都可以。";
     elements.feedback.className = "feedback";
     elements.nextQuestionBtn.classList.add("hidden");
     elements.answerInput.focus();
@@ -99,10 +107,13 @@
     try {
       elements.playStatus.textContent = "正在播放片段…";
       elements.playBtn.textContent = "Ⅱ";
-      await game.playCurrentFragment();
+      const duration = await game.playCurrentFragment();
+      window.clearTimeout(playUiTimer);
+      playUiTimer = window.setTimeout(() => {
+        resetPlayUi("片段播放结束，可重新播放");
+      }, duration * 1000);
     } catch (error) {
-      elements.playStatus.textContent = "音频暂不可播放，请确认 audio/ 中存在对应 mp3 文件。";
-      elements.playBtn.textContent = "▶";
+      resetPlayUi("音频暂不可播放，请确认 audio/ 中存在对应音频文件。");
       console.warn(error);
     }
   }
@@ -123,7 +134,7 @@
     elements.currentScore.textContent = result.score;
     elements.answerInput.disabled = true;
     elements.submitAnswerBtn.disabled = true;
-    elements.playBtn.textContent = "▶";
+    resetPlayUi("已提交答案，可进入下一题");
     elements.feedback.className = `feedback ${result.correct ? "is-correct" : "is-wrong"}`;
     elements.feedback.innerHTML = result.correct
       ? `回答正确！答案是 <strong>${result.song.title}</strong> - ${result.song.artist}。+10 分`

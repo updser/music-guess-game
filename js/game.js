@@ -36,18 +36,60 @@
 
   function isFuzzyMatch(input, song) {
     const answer = normalizeText(input);
-    const title = normalizeText(song.title);
     const artist = normalizeText(song.artist);
-    const artistTitle = normalizeText(`${song.artist}${song.title}`);
-    const titleArtist = normalizeText(`${song.title}${song.artist}`);
+    const candidates = [song.title, ...(song.aliases || [])]
+      .map(normalizeText)
+      .filter(Boolean);
 
-    if (!answer || !title) return false;
-    if ([title, artistTitle, titleArtist].includes(answer)) return true;
-    if (answer.includes(title)) return true;
+    if (!answer || candidates.length === 0) return false;
 
-    const distance = levenshteinDistance(answer, title);
-    const similarity = 1 - distance / Math.max(answer.length, title.length);
-    return title.length >= 3 && similarity >= 0.72;
+    return candidates.some((candidate) => {
+      const artistTitle = normalizeText(`${song.artist}${candidate}`);
+      const titleArtist = normalizeText(`${candidate}${song.artist}`);
+
+      if ([candidate, artistTitle, titleArtist].includes(answer)) return true;
+      if (answer.includes(candidate)) return true;
+      if (artist && answer.includes(artist) && answer.includes(candidate)) return true;
+
+      const distance = levenshteinDistance(answer, candidate);
+      const similarity = 1 - distance / Math.max(answer.length, candidate.length);
+      return candidate.length >= 3 && similarity >= 0.72;
+    });
+  }
+
+  function waitForAudioEvent(audio, eventName) {
+    if (eventName === "loadedmetadata" && audio.readyState >= 1) {
+      return Promise.resolve();
+    }
+    if (eventName === "canplay" && audio.readyState >= 3) {
+      return Promise.resolve();
+    }
+
+    return new Promise((resolve, reject) => {
+      const timeout = window.setTimeout(() => {
+        cleanup();
+        reject(new Error("音频加载超时"));
+      }, 8000);
+
+      function cleanup() {
+        window.clearTimeout(timeout);
+        audio.removeEventListener(eventName, handleReady);
+        audio.removeEventListener("error", handleError);
+      }
+
+      function handleReady() {
+        cleanup();
+        resolve();
+      }
+
+      function handleError() {
+        cleanup();
+        reject(new Error("音频文件加载失败"));
+      }
+
+      audio.addEventListener(eventName, handleReady, { once: true });
+      audio.addEventListener("error", handleError, { once: true });
+    });
   }
 
   function shuffle(items) {
@@ -78,6 +120,7 @@
     constructor(songs) {
       this.songs = Array.isArray(songs) ? songs : [];
       this.audio = new Audio();
+      this.audio.preload = "auto";
       this.stopTimer = null;
       this.reset();
     }
@@ -115,20 +158,25 @@
     async playCurrentFragment() {
       const song = this.currentSong;
       if (!song) {
-        throw new Error("没有可播放的歌曲。请检查 songs.json。默认示例不会包含真实音频文件。");
+        throw new Error("没有可播放的歌曲。请检查 songs.json 中的 audio 路径。");
       }
 
       this.stopAudio();
       this.audio.src = song.audio;
-      this.audio.currentTime = Number(song.startTime) || 0;
+      this.audio.load();
       this.audio.volume = 0.9;
 
+      await waitForAudioEvent(this.audio, "loadedmetadata");
+      this.audio.currentTime = Number(song.startTime) || 0;
+      await waitForAudioEvent(this.audio, "canplay");
       await this.audio.play();
 
       const duration = Math.max(Number(song.duration) || 10, 1);
       this.stopTimer = window.setTimeout(() => {
         this.stopAudio();
       }, duration * 1000);
+
+      return duration;
     }
 
     pauseAudio() {

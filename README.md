@@ -2,7 +2,7 @@
 
 Music Guess 是一个移动端优先的“听音乐片段猜歌曲”小游戏 Web MVP。用户进入页面后可以随机挑战 10 首歌曲，通过播放音乐片段、输入歌曲名称、系统判断答案并计算积分，最终生成挑战成绩。
 
-当前版本为 v0.1 纯前端 MVP：不接入后端、不做账号系统、不实现排行榜或多人玩法。示例歌曲数据先以五月天歌曲为主，并使用非版权合成测试音频保证可以直接试玩。
+当前版本为 v0.1 纯前端 MVP：不接入后端、不做账号系统、不实现排行榜或多人玩法。为了保证可以直接试玩，当前曲库使用公有领域/传统旋律的合成测试音频，例如《小星星》《欢乐颂》《两只老虎》等；不包含五月天或其他商业版权歌曲录音。
 
 ## 功能特性
 
@@ -14,11 +14,12 @@ Music Guess 是一个移动端优先的“听音乐片段猜歌曲”小游戏 W
   - 去除空格
   - 忽略大小写
   - 支持“歌手 + 歌名”
+  - 支持别名，例如中文名和英文名
   - 支持简单模糊匹配
 - 答对一题 +10 分，答错 0 分
 - 结束后展示正确题数、最终得分、游戏评价
 - 支持 GitHub Pages 静态部署
-- 内置非版权合成测试音频，可直接验证播放流程
+- 内置公有领域/传统旋律合成测试音频，可直接验证猜曲体验
 
 ## 使用方法
 
@@ -36,22 +37,25 @@ python3 -m http.server 8080
 http://localhost:8080
 ```
 
-### 2. 添加音频文件
+### 2. 添加或替换音频文件
 
-MVP 仓库不包含版权音乐文件。当前 `data/songs.json` 先以五月天歌曲为主，默认指向 `audio/clips/` 中的非版权合成测试音频，方便直接试玩。若要使用真实歌曲，请将合法授权的音频文件放入 `audio/` 目录，并更新对应 `audio`、`startTime` 与 `duration` 字段。
+当前 `data/songs.json` 默认指向 `audio/clips/` 中的公有领域/传统旋律合成音频，方便直接试玩。
+
+如果你要使用真实歌曲，请将合法授权的音频文件放入 `audio/` 目录，并更新对应 `audio`、`startTime` 与 `duration` 字段。
 
 例如：
 
 ```json
 {
   "id": 1,
-  "title": "晴天",
-  "artist": "周杰伦",
+  "title": "示例歌曲",
+  "artist": "示例歌手",
   "category": "华语",
   "difficulty": "easy",
-  "audio": "audio/qingtian.mp3",
+  "audio": "audio/example-song.mp3",
   "startTime": 20,
-  "duration": 10
+  "duration": 10,
+  "aliases": ["示例别名"]
 }
 ```
 
@@ -62,6 +66,23 @@ MVP 仓库不包含版权音乐文件。当前 `data/songs.json` 先以五月天
 3. Source 选择 `Deploy from a branch`。
 4. Branch 选择 `main`，目录选择 `/root`。
 5. 保存后等待 GitHub Pages 生成访问地址。
+
+## 测试音频与真实歌曲片段接入
+
+当前仓库里的 `audio/clips/` 文件是合成测试音频，只用于验证播放和猜曲流程，不是商业歌曲录音。
+
+如需重新生成当前经典旋律试玩音频，可运行：
+
+```bash
+python3 scripts/generate-demo-clips.py
+```
+
+如果你拥有合法授权的完整音频，可以按以下步骤生成真实片段：
+
+1. 将完整音频放入 `audio/source/`。
+2. 在 `data/songs.json` 中确认每首歌的 `audio`、`startTime` 和 `duration`。
+3. 使用音频工具裁剪片段，输出到 `audio/clips/` 或其他静态目录。
+4. 确保 GitHub Pages 可以访问这些音频文件。
 
 ## 项目结构
 
@@ -77,7 +98,14 @@ music-guess-game
 ├── data/
 │   └── songs.json
 ├── audio/
-│   └── README.md
+│   ├── README.md
+│   ├── clips/
+│   │   └── README.md
+│   └── source/
+│       └── README.md
+├── scripts/
+│   ├── generate-clips.py
+│   └── generate-demo-clips.py
 └── README.md
 ```
 
@@ -89,12 +117,13 @@ music-guess-game
 | --- | --- | --- |
 | `id` | number | 歌曲唯一 ID |
 | `title` | string | 歌曲名称 |
-| `artist` | string | 歌手 |
-| `category` | string | 分类，例如华语、动漫、游戏音乐 |
+| `artist` | string | 歌手或来源 |
+| `category` | string | 分类，例如公有领域、古典、华语、动漫、游戏音乐 |
 | `difficulty` | string | 难度，例如 easy、normal、hard |
 | `audio` | string | 音频文件路径 |
 | `startTime` | number | 播放开始时间，单位秒 |
 | `duration` | number | 播放时长，单位秒 |
+| `aliases` | string[] | 可选别名，用于支持多种答案输入 |
 
 ## 开发说明
 
@@ -113,4 +142,4 @@ music-guess-game
 
 ## 注意
 
-本项目仅提供游戏代码与示例歌曲元数据，不提供任何版权音乐文件。正式上线前请确保音频资源拥有合法授权。
+本项目当前包含的音频均为合成测试音频，不包含商业歌曲录音。正式上线前请确保音频资源拥有合法授权。

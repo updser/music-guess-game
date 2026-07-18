@@ -1,102 +1,141 @@
 [
   {
     "id": 1,
-    "title": "突然好想你",
-    "artist": "五月天",
-    "category": "华语摇滚",
+    "title": "小星星",
+    "artist": "传统旋律",
+    "category": "公有领域",
     "difficulty": "easy",
-    "audio": "audio/clips/mayday-suddenly-missing-you.wav",
+    "audio": "audio/clips/twinkle-twinkle-little-star.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "一闪一闪亮晶晶",
+      "Twinkle Twinkle Little Star",
+      "Twinkle Little Star"
+    ]
   },
   {
     "id": 2,
-    "title": "倔强",
-    "artist": "五月天",
-    "category": "华语摇滚",
+    "title": "欢乐颂",
+    "artist": "贝多芬",
+    "category": "古典",
     "difficulty": "easy",
-    "audio": "audio/clips/mayday-stubborn.wav",
+    "audio": "audio/clips/ode-to-joy.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "Ode to Joy",
+      "贝多芬欢乐颂"
+    ]
   },
   {
     "id": 3,
-    "title": "温柔",
-    "artist": "五月天",
-    "category": "华语摇滚",
+    "title": "两只老虎",
+    "artist": "法国传统旋律",
+    "category": "公有领域",
     "difficulty": "easy",
-    "audio": "audio/clips/mayday-tenderness.wav",
+    "audio": "audio/clips/frere-jacques.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "Frere Jacques",
+      "Frère Jacques"
+    ]
   },
   {
     "id": 4,
-    "title": "知足",
-    "artist": "五月天",
-    "category": "华语摇滚",
+    "title": "伦敦桥",
+    "artist": "英国传统旋律",
+    "category": "公有领域",
     "difficulty": "easy",
-    "audio": "audio/clips/mayday-contentment.wav",
+    "audio": "audio/clips/london-bridge.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "London Bridge",
+      "London Bridge Is Falling Down"
+    ]
   },
   {
     "id": 5,
-    "title": "恋爱ing",
-    "artist": "五月天",
-    "category": "华语摇滚",
+    "title": "铃儿响叮当",
+    "artist": "James Lord Pierpont",
+    "category": "公有领域",
     "difficulty": "easy",
-    "audio": "audio/clips/mayday-love-ing.wav",
+    "audio": "audio/clips/jingle-bells.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "Jingle Bells",
+      "圣诞铃声"
+    ]
   },
   {
     "id": 6,
-    "title": "你不是真正的快乐",
-    "artist": "五月天",
-    "category": "华语摇滚",
+    "title": "玛丽有只小羊羔",
+    "artist": "美国传统旋律",
+    "category": "公有领域",
     "difficulty": "normal",
-    "audio": "audio/clips/mayday-you-are-not-truly-happy.wav",
+    "audio": "audio/clips/mary-had-a-little-lamb.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "Mary Had a Little Lamb",
+      "玛丽的小羊"
+    ]
   },
   {
     "id": 7,
-    "title": "后来的我们",
-    "artist": "五月天",
-    "category": "华语摇滚",
+    "title": "划小船",
+    "artist": "传统童谣",
+    "category": "公有领域",
     "difficulty": "normal",
-    "audio": "audio/clips/mayday-here-after-us.wav",
+    "audio": "audio/clips/row-row-row-your-boat.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "Row Row Row Your Boat",
+      "Row Your Boat"
+    ]
   },
   {
     "id": 8,
-    "title": "干杯",
-    "artist": "五月天",
-    "category": "华语摇滚",
+    "title": "友谊地久天长",
+    "artist": "苏格兰传统旋律",
+    "category": "公有领域",
     "difficulty": "normal",
-    "audio": "audio/clips/mayday-cheers.wav",
+    "audio": "audio/clips/auld-lang-syne.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "Auld Lang Syne",
+      "友谊万岁"
+    ]
   },
   {
     "id": 9,
-    "title": "星空",
-    "artist": "五月天",
-    "category": "华语摇滚",
-    "difficulty": "normal",
-    "audio": "audio/clips/mayday-starry-sky.wav",
+    "title": "绿袖子",
+    "artist": "英国传统旋律",
+    "category": "公有领域",
+    "difficulty": "hard",
+    "audio": "audio/clips/greensleeves.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "Greensleeves"
+    ]
   },
   {
     "id": 10,
-    "title": "派对动物",
-    "artist": "五月天",
-    "category": "华语摇滚",
+    "title": "洋基歌",
+    "artist": "美国传统旋律",
+    "category": "公有领域",
     "difficulty": "hard",
-    "audio": "audio/clips/mayday-party-animal.wav",
+    "audio": "audio/clips/yankee-doodle.wav",
     "startTime": 0,
-    "duration": 10
+    "duration": 10,
+    "aliases": [
+      "Yankee Doodle"
+    ]
   }
 ]
