@@ -45,11 +45,20 @@ def ensure_ffmpeg() -> str:
     return ffmpeg
 
 
-def clip_filename(song: dict[str, Any]) -> str:
-    current_audio = str(song.get("audio", ""))
+def clip_output_path(song: dict[str, Any]) -> Path:
+    """Return the clip path declared in songs.json, preserving subfolders.
+
+    If a song already declares audio like audio/clips/mayday/foo.mp3, the
+    generated clip should be written exactly there so GitHub Pages and the game
+    use the same path.
+    """
+    current_audio = str(song.get("audio", "")).strip()
     if current_audio:
-        return Path(current_audio).with_suffix(".mp3").name
-    return f"song-{song.get('id', 'unknown')}.mp3"
+        output = ROOT / current_audio
+        if output.suffix.lower() not in {".mp3", ".ogg", ".wav", ".m4a"}:
+            output = output.with_suffix(".mp3")
+        return output
+    return CLIPS_DIR / f"song-{song.get('id', 'unknown')}.mp3"
 
 
 def main() -> None:
@@ -78,7 +87,8 @@ def main() -> None:
             skipped.append(f"{title}: duration must be greater than 0")
             continue
 
-        output_path = CLIPS_DIR / clip_filename(song)
+        output_path = clip_output_path(song)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
         command = [
             ffmpeg,
             "-y",

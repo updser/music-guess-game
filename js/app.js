@@ -57,6 +57,20 @@
     elements.recentScore.textContent = stats.recentScore;
   }
 
+  async function hasPlayableAudio(song) {
+    try {
+      const response = await fetch(song.audio, { method: "HEAD", cache: "no-cache" });
+      return response.ok;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  async function getMissingAudioCount(songList) {
+    const results = await Promise.all(songList.map(hasPlayableAudio));
+    return results.filter((ready) => !ready).length;
+  }
+
   async function loadSongs() {
     try {
       const response = await fetch("data/songs.json", { cache: "no-cache" });
@@ -69,8 +83,18 @@
         throw new Error("歌曲库为空");
       }
 
-      elements.dataStatus.textContent = `已加载 ${songs.length} 首歌曲。当前为经典旋律猜曲版，可直接试玩。`;
       elements.startGameBtn.disabled = false;
+      elements.startGameBtn.textContent = "开始挑战";
+      elements.dataStatus.textContent = `已加载 ${songs.length} 首五月天歌曲，正在检查音频片段…`;
+
+      const missingCount = await getMissingAudioCount(songs);
+      if (missingCount > 0) {
+        elements.startGameBtn.textContent = "开始挑战（音频待添加）";
+        elements.dataStatus.textContent = `已加载 ${songs.length} 首五月天歌曲；还有 ${missingCount} 个音频片段未生成。请先把授权音频放入 audio/source/mayday/ 并运行裁切脚本。`;
+        return;
+      }
+
+      elements.dataStatus.textContent = `已加载 ${songs.length} 首五月天歌曲，音频片段已就绪。`;
     } catch (error) {
       console.error(error);
       elements.dataStatus.textContent = "歌曲库加载失败，请通过本地服务器或 GitHub Pages 打开页面。";
@@ -95,7 +119,7 @@
     elements.answerInput.value = "";
     elements.answerInput.disabled = false;
     elements.submitAnswerBtn.disabled = false;
-    elements.feedback.textContent = "听到经典旋律后输入歌名；中文名、英文名或别名都可以。";
+    elements.feedback.textContent = "听到五月天片段后输入歌名；歌名、五月天 + 歌名或常见别名都可以。";
     elements.feedback.className = "feedback";
     elements.nextQuestionBtn.classList.add("hidden");
     elements.answerInput.focus();
@@ -113,7 +137,8 @@
         resetPlayUi("片段播放结束，可重新播放");
       }, duration * 1000);
     } catch (error) {
-      resetPlayUi("音频暂不可播放，请确认 audio/ 中存在对应音频文件。");
+      const song = game.state.song;
+      resetPlayUi(`音频缺失：${song ? song.audio : "未知路径"}。请先放入授权音频并运行裁切脚本。`);
       console.warn(error);
     }
   }
