@@ -5,8 +5,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "easy",
-    "audio": "audio/mayday-suddenly-missing-you.mp3",
-    "startTime": 42,
+    "audio": "audio/clips/mayday-suddenly-missing-you.wav",
+    "startTime": 0,
     "duration": 10
   },
   {
@@ -15,8 +15,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "easy",
-    "audio": "audio/mayday-stubborn.mp3",
-    "startTime": 54,
+    "audio": "audio/clips/mayday-stubborn.wav",
+    "startTime": 0,
     "duration": 10
   },
   {
@@ -25,8 +25,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "easy",
-    "audio": "audio/mayday-tenderness.mp3",
-    "startTime": 38,
+    "audio": "audio/clips/mayday-tenderness.wav",
+    "startTime": 0,
     "duration": 10
   },
   {
@@ -35,8 +35,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "easy",
-    "audio": "audio/mayday-contentment.mp3",
-    "startTime": 36,
+    "audio": "audio/clips/mayday-contentment.wav",
+    "startTime": 0,
     "duration": 10
   },
   {
@@ -45,8 +45,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "easy",
-    "audio": "audio/mayday-love-ing.mp3",
-    "startTime": 20,
+    "audio": "audio/clips/mayday-love-ing.wav",
+    "startTime": 0,
     "duration": 10
   },
   {
@@ -55,8 +55,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "normal",
-    "audio": "audio/mayday-you-are-not-truly-happy.mp3",
-    "startTime": 48,
+    "audio": "audio/clips/mayday-you-are-not-truly-happy.wav",
+    "startTime": 0,
     "duration": 10
   },
   {
@@ -65,8 +65,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "normal",
-    "audio": "audio/mayday-here-after-us.mp3",
-    "startTime": 44,
+    "audio": "audio/clips/mayday-here-after-us.wav",
+    "startTime": 0,
     "duration": 10
   },
   {
@@ -75,8 +75,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "normal",
-    "audio": "audio/mayday-cheers.mp3",
-    "startTime": 52,
+    "audio": "audio/clips/mayday-cheers.wav",
+    "startTime": 0,
     "duration": 10
   },
   {
@@ -85,8 +85,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "normal",
-    "audio": "audio/mayday-starry-sky.mp3",
-    "startTime": 34,
+    "audio": "audio/clips/mayday-starry-sky.wav",
+    "startTime": 0,
     "duration": 10
   },
   {
@@ -95,8 +95,8 @@
     "artist": "五月天",
     "category": "华语摇滚",
     "difficulty": "hard",
-    "audio": "audio/mayday-party-animal.mp3",
-    "startTime": 28,
+    "audio": "audio/clips/mayday-party-animal.wav",
+    "startTime": 0,
     "duration": 10
   }
 ]
