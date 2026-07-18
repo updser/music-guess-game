@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "title": "晴天",
+    "artist": "周杰伦",
+    "category": "华语",
+    "difficulty": "easy",
+    "audio": "audio/example.mp3",
+    "startTime": 20,
+    "duration": 10
+  },
+  {
+    "id": 2,
+    "title": "稻香",
+    "artist": "周杰伦",
+    "category": "华语",
+    "difficulty": "easy",
+    "audio": "audio/example.mp3",
+    "startTime": 35,
+    "duration": 10
+  },
+  {
+    "id": 3,
+    "title": "光年之外",
+    "artist": "邓紫棋",
+    "category": "华语",
+    "difficulty": "easy",
+    "audio": "audio/example.mp3",
+    "startTime": 18,
+    "duration": 10
+  },
+  {
+    "id": 4,
+    "title": "演员",
+    "artist": "薛之谦",
+    "category": "华语",
+    "difficulty": "easy",
+    "audio": "audio/example.mp3",
+    "startTime": 25,
+    "duration": 10
+  },
+  {
+    "id": 5,
+    "title": "小幸运",
+    "artist": "田馥甄",
+    "category": "华语",
+    "difficulty": "easy",
+    "audio": "audio/example.mp3",
+    "startTime": 42,
+    "duration": 10
+  },
+  {
+    "id": 6,
+    "title": "起风了",
+    "artist": "买辣椒也用券",
+    "category": "华语",
+    "difficulty": "normal",
+    "audio": "audio/example.mp3",
+    "startTime": 50,
+    "duration": 10
+  },
+  {
+    "id": 7,
+    "title": "告白气球",
+    "artist": "周杰伦",
+    "category": "华语",
+    "difficulty": "easy",
+    "audio": "audio/example.mp3",
+    "startTime": 16,
+    "duration": 10
+  },
+  {
+    "id": 8,
+    "title": "红色高跟鞋",
+    "artist": "蔡健雅",
+    "category": "华语",
+    "difficulty": "normal",
+    "audio": "audio/example.mp3",
+    "startTime": 30,
+    "duration": 10
+  },
+  {
+    "id": 9,
+    "title": "平凡之路",
+    "artist": "朴树",
+    "category": "华语",
+    "difficulty": "normal",
+    "audio": "audio/example.mp3",
+    "startTime": 58,
+    "duration": 10
+  },
+  {
+    "id": 10,
+    "title": "后来",
+    "artist": "刘若英",
+    "category": "华语",
+    "difficulty": "easy",
+    "audio": "audio/example.mp3",
+    "startTime": 45,
+    "duration": 10
+  }
+]
